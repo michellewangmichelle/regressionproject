@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="A research project exploring regression analysis. Project details and results will be added from the Jupyter notebook.">
-  <title>Regression Research — Project</title>
+  <meta name="description" content="Rossmann Store Performance — a research project examining how promotions, seasonality, and store characteristics explain and predict daily sales.">
+  <title>Rossmann Store Performance</title>
   <style>
     :root {
       color-scheme: light;
@@ -90,7 +90,7 @@
 </head>
 <body>
   <header class="wrap topbar">
-    <a class="brand" href="#home" aria-label="Regression Research home"><span class="brand-mark" aria-hidden="true">r</span><span>Regression Research</span></a>
+    <a class="brand" href="#home" aria-label="Rossmann Store Performance home"><span class="brand-mark" aria-hidden="true">R</span><span>Rossmann Store Performance</span></a>
     <nav aria-label="Main navigation">
       <a href="#project">Project</a>
       <a href="#approach">Approach</a>
@@ -102,14 +102,14 @@
   <main id="home">
     <section class="wrap hero" aria-labelledby="page-title">
       <div>
-        <div class="eyebrow">An independent research project</div>
-        <h1 id="page-title">Finding the signal in the data.</h1>
-        <p class="hero-copy">A home for a regression research project—from the question and data to the model, results, and what they might mean.</p>
+        <div class="eyebrow">Regression research project</div>
+        <h1 id="page-title">Rossmann Store Performance</h1>
+        <p class="hero-copy">To what extent do promotions, seasonal patterns, and store characteristics explain differences in daily sales across Rossmann stores, and how effectively can these factors be used to predict future sales?</p>
         <div class="actions">
           <a class="button button-primary" href="#project">Explore the project <span aria-hidden="true">&nbsp;↓</span></a>
           <a class="button button-secondary" href="https://github.com/michellewangmichelle/regressionproject">Browse the code ↗</a>
         </div>
-        <div class="status"><span aria-hidden="true">✳</span><span><strong>Project setup in progress.</strong> The Jupyter notebook hasn’t been added to this repository yet, so findings and dataset details are intentionally not shown.</span></div>
+        <div class="status"><span aria-hidden="true">✳</span><span><strong>Project setup in progress.</strong> The Jupyter notebook hasn’t been added to this repository yet, so findings and dataset details are not shown.</span></div>
       </div>
       <div class="visual" role="img" aria-label="Illustration of a fitted regression line among data points">
         <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -120,8 +120,8 @@
             <circle cx="111" cy="308" r="8"/><circle cx="144" cy="282" r="8"/><circle cx="176" cy="297" r="8"/><circle cx="205" cy="255" r="8"/><circle cx="237" cy="271" r="8"/><circle cx="266" cy="225" r="8"/><circle cx="300" cy="235" r="8"/><circle cx="329" cy="189" r="8"/><circle cx="359" cy="200" r="8"/><circle cx="393" cy="151" r="8"/><circle cx="423" cy="160" r="8"/><circle cx="448" cy="112" r="8"/>
           </g>
           <path d="M78 355H468M78 355V54" stroke="#aab7a8" stroke-opacity=".45" stroke-dasharray="3 7"/>
-          <text x="385" y="390" fill="#718076" font-family="sans-serif" font-size="12">explanatory variable</text>
-          <text x="24" y="115" fill="#718076" font-family="sans-serif" font-size="12" transform="rotate(-90 24 115)">response</text>
+          <text x="385" y="390" fill="#718076" font-family="sans-serif" font-size="12">store factors</text>
+          <text x="24" y="115" fill="#718076" font-family="sans-serif" font-size="12" transform="rotate(-90 24 115)">daily sales</text>
         </svg>
         <span class="visual-caption">A model is a starting point, not the whole story.</span>
       </div>
@@ -131,24 +131,24 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="eyebrow">The project</div><h2>A question, tested carefully.</h2></div>
-          <p>This site will document the research transparently as the analysis develops. Project-specific details will be filled in from the notebook.</p>
+          <p>This analysis examines the relationship between Rossmann’s promotional activity, seasonal patterns, store characteristics, and daily sales.</p>
         </div>
         <div class="cards">
-          <article class="card"><span class="card-num">01 / Question</span><h3>What are we asking?</h3><p>The research question and motivation will go here once the notebook is available.</p></article>
-          <article class="card"><span class="card-num">02 / Evidence</span><h3>What does the data say?</h3><p>Dataset, variables, and preparation notes will be documented here—without skipping the caveats.</p></article>
-          <article class="card"><span class="card-num">03 / Takeaway</span><h3>What can we conclude?</h3><p>Results and interpretation belong here after the model has been run and checked.</p></article>
+          <article class="card"><span class="card-num">01 / Question</span><h3>What drives daily sales?</h3><p>Measure how promotions, seasonality, and store characteristics help explain differences across Rossmann stores.</p></article>
+          <article class="card"><span class="card-num">02 / Evidence</span><h3>What does the data show?</h3><p>Dataset details, predictor variables, preparation, and observed relationships will be documented as the analysis develops.</p></article>
+          <article class="card"><span class="card-num">03 / Prediction</span><h3>How well can sales be forecast?</h3><p>Model performance will show how effectively store factors can predict future daily sales.</p></article>
         </div>
       </div>
     </section>
 
     <section class="section" id="approach">
       <div class="wrap method">
-        <div class="method-intro"><div class="eyebrow">Approach</div><h2 style="margin:8px 0 0;font:500 clamp(2.2rem,4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.045em">A clear path from data to insight.</h2><p>The exact techniques should follow the research question and the data—not the other way around.</p></div>
+        <div class="method-intro"><div class="eyebrow">Approach</div><h2 style="margin:8px 0 0;font:500 clamp(2.2rem,4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.045em">A clear path from data to insight.</h2><p>The analysis can connect store-level characteristics and time-based patterns to daily sales.</p></div>
         <div class="steps">
-          <article class="step"><span class="step-index">01</span><div><h3>Understand the data</h3><p>Inspect sources, variables, missingness, and limitations before fitting a model.</p></div></article>
-          <article class="step"><span class="step-index">02</span><div><h3>Specify the model</h3><p>Explain the regression choice, assumptions, and why the specification fits the question.</p></div></article>
-          <article class="step"><span class="step-index">03</span><div><h3>Check and interpret</h3><p>Evaluate model diagnostics and uncertainty, then describe what the estimates do—and do not—show.</p></div></article>
-          <article class="step"><span class="step-index">04</span><div><h3>Make it reproducible</h3><p>Share the notebook, code, and enough context for others to follow the analysis.</p></div></article>
+          <article class="step"><span class="step-index">01</span><div><h3>Understand the data</h3><p>Inspect daily sales, promotions, seasonality, and store characteristics.</p></div></article>
+          <article class="step"><span class="step-index">02</span><div><h3>Specify the model</h3><p>Explain the regression approach and which variables are used to explain and predict sales.</p></div></article>
+          <article class="step"><span class="step-index">03</span><div><h3>Check and interpret</h3><p>Evaluate model performance and assumptions, and interpret estimated relationships with appropriate caution.</p></div></article>
+          <article class="step"><span class="step-index">04</span><div><h3>Make it reproducible</h3><p>Share the analysis process and enough context for others to follow the work.</p></div></article>
         </div>
       </div>
     </section>
@@ -156,13 +156,13 @@
     <section class="section" id="notebook">
       <div class="wrap">
         <div class="notebook-panel">
-          <div><div class="eyebrow">Work in progress</div><h2>The notebook will be the source of truth.</h2><p>Once the Jupyter notebook is added, this page can summarize its data, methods, visualizations, and results. For now, visit the repository to add or share the analysis files.</p><div class="actions"><a class="button button-primary" href="https://github.com/michellewangmichelle/regressionproject">Open the project repository ↗</a></div></div>
+          <div><div class="eyebrow">Work in progress</div><h2>The analysis will be the source of truth.</h2><p>Once the Jupyter notebook is available in or alongside the repository, this page can summarize the data, methods, visualizations, model performance, and verified results.</p><div class="actions"><a class="button button-primary" href="https://github.com/michellewangmichelle/regressionproject">Open the project repository ↗</a></div></div>
           <div class="code-icon" aria-hidden="true">&lt;/&gt;</div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer"><span>Regression Research · A project by Michelle Wang</span><a href="https://github.com/michellewangmichelle/regressionproject">Source code on GitHub ↗</a></footer>
+  <footer class="wrap footer"><span>Rossmann Store Performance · A project by Michelle Wang</span><a href="https://github.com/michellewangmichelle/regressionproject">Source code on GitHub ↗</a></footer>
 </body>
 </html>
