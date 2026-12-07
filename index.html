@@ -62,6 +62,14 @@
     .step-index { color: var(--green); font: 1.15rem var(--serif); }
     .step h3 { margin: 0 0 4px; font-size: .94rem; }
     .step p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .variable-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--green); background: #edf0e7; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    td { color: var(--muted); font-size: .86rem; }
+    td:first-child { color: var(--ink); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    .type { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #edf0e7; color: var(--green); font-size: .75rem; font-weight: 700; white-space: nowrap; }
     .notebook-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 34px; border-radius: 14px; background: #e8ecdf; }
     .notebook-panel h2 { margin: 0 0 9px; font: 500 2rem var(--serif); letter-spacing: -.035em; }
     .notebook-panel p { max-width: 590px; margin: 0; color: #59665d; font-size: .9rem; }
@@ -81,6 +89,7 @@
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 170px; }
       .method { grid-template-columns: 1fr; gap: 28px; }
+      th, td { min-width: 150px; padding: 14px; }
       .notebook-panel { grid-template-columns: 1fr; padding: 25px; }
       .code-icon { display: none; }
       .footer { flex-direction: column; }
@@ -93,6 +102,7 @@
     <a class="brand" href="#home" aria-label="Rossmann Store Performance home"><span class="brand-mark" aria-hidden="true">R</span><span>Rossmann Store Performance</span></a>
     <nav aria-label="Main navigation">
       <a href="#project">Project</a>
+      <a href="#variables">Variables</a>
       <a href="#approach">Approach</a>
       <a href="#notebook">Notebook</a>
       <a class="nav-cta" href="https://github.com/michellewangmichelle/regressionproject">View on GitHub ↗</a>
@@ -109,7 +119,7 @@
           <a class="button button-primary" href="#project">Explore the project <span aria-hidden="true">&nbsp;↓</span></a>
           <a class="button button-secondary" href="https://github.com/michellewangmichelle/regressionproject">Browse the code ↗</a>
         </div>
-        <div class="status"><span aria-hidden="true">✳</span><span><strong>Project setup in progress.</strong> The Jupyter notebook hasn’t been added to this repository yet, so findings and dataset details are not shown.</span></div>
+        <div class="status"><span aria-hidden="true">✳</span><span><strong>Project setup in progress.</strong> The Jupyter notebook hasn’t been added to this repository yet, so verified findings are not shown.</span></div>
       </div>
       <div class="visual" role="img" aria-label="Illustration of a fitted regression line among data points">
         <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -137,6 +147,31 @@
           <article class="card"><span class="card-num">01 / Scale</span><h3>1 million daily records</h3><p>The original training file contains approximately 1 million observations across the study period.</p></article>
           <article class="card"><span class="card-num">02 / Coverage</span><h3>1,115 stores</h3><p>Historical records span 1,115 Rossmann stores located throughout Germany.</p></article>
           <article class="card"><span class="card-num">03 / Period</span><h3>January 2013–July 2015</h3><p>Daily observations capture nearly two and a half years of sales activity, promotions, and seasonality.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="variables">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">Data dictionary</div><h2>Understanding the variables.</h2></div>
+          <p>Each variable identifies a store, captures time or operating conditions, or records the outcome being studied.</p>
+        </div>
+        <div class="variable-table-wrap">
+          <table>
+            <thead><tr><th>Variable</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>Store</td><td><span class="type">Integer / categorical</span></td><td>Unique store identification number (1–1115).</td></tr>
+              <tr><td>DayOfWeek</td><td><span class="type">Integer / categorical</span></td><td>Day of the week, represented by numbers from 1 to 7.</td></tr>
+              <tr><td>Date</td><td><span class="type">Date</span></td><td>Date of each observation.</td></tr>
+              <tr><td>Sales</td><td><span class="type">Numerical</span></td><td>Total daily sales; the target variable to explain or predict.</td></tr>
+              <tr><td>Customers</td><td><span class="type">Integer</span></td><td>Number of customers per day; available in the training data.</td></tr>
+              <tr><td>Open</td><td><span class="type">Binary</span></td><td>Whether the store was open (0 = closed, 1 = open).</td></tr>
+              <tr><td>Promo</td><td><span class="type">Binary</span></td><td>Whether a promotion was active (0 = no, 1 = yes).</td></tr>
+              <tr><td>StateHoliday</td><td><span class="type">Categorical</span></td><td>Indicates a public holiday, Easter holiday, Christmas, or no holiday.</td></tr>
+              <tr><td>SchoolHoliday</td><td><span class="type">Binary</span></td><td>Whether public school holidays affected the store (0 = no, 1 = yes).</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
