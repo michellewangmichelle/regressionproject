@@ -79,6 +79,13 @@
     .data-challenges { margin-top: 38px; }
     .data-challenges h3 { margin: 0 0 8px; font: 500 1.55rem var(--serif); }
     .data-challenges > p { margin: 0 0 18px; color: var(--muted); }
+    .objectives { grid-column: 1 / -1; margin-top: 38px; padding: 30px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .objectives h3 { margin: 0 0 16px; font: 500 1.65rem var(--serif); }
+    .objectives h4 { margin: 20px 0 9px; color: var(--green); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .objectives p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+    .objectives p:last-child { margin-bottom: 0; }
+    .objectives ul { margin: 0; padding-left: 21px; color: var(--muted); font-size: .9rem; }
+    .objectives li { margin-bottom: 8px; }
     .notebook-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 34px; border-radius: 14px; background: #e8ecdf; }
     .notebook-panel h2 { margin: 0 0 9px; font: 500 2rem var(--serif); letter-spacing: -.035em; }
     .notebook-panel p { max-width: 590px; margin: 0; color: #59665d; font-size: .9rem; }
@@ -99,7 +106,7 @@
       .card { min-height: 170px; }
       .method { grid-template-columns: 1fr; gap: 28px; }
       th, td { min-width: 150px; padding: 14px; }
-      .model-variables { padding: 22px; }
+      .model-variables, .objectives { padding: 22px; }
       .notebook-panel { grid-template-columns: 1fr; padding: 25px; }
       .code-icon { display: none; }
       .footer { flex-direction: column; }
@@ -239,20 +246,48 @@
 
     <section class="section" id="approach">
       <div class="wrap method">
-        <div class="method-intro"><div class="eyebrow">Approach</div><h2 style="margin:8px 0 0;font:500 clamp(2.2rem,4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.045em">A clear path from data to insight.</h2><p>The analysis can connect store-level characteristics and time-based patterns to daily sales.</p></div>
+        <div class="method-intro">
+          <div class="eyebrow">Approach</div>
+          <h2 style="margin:8px 0 0;font:500 clamp(2.2rem,4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.045em">A clear path from data to insight.</h2>
+          <p>The analysis can connect store-level characteristics and time-based patterns to daily sales.</p>
+        </div>
         <div class="steps">
           <article class="step"><span class="step-index">01</span><div><h3>Understand the data</h3><p>Inspect daily sales, promotions, seasonality, and store characteristics.</p></div></article>
           <article class="step"><span class="step-index">02</span><div><h3>Specify the model</h3><p>Explain the regression approach and which variables are used to explain and predict sales.</p></div></article>
           <article class="step"><span class="step-index">03</span><div><h3>Check and interpret</h3><p>Evaluate model performance and assumptions, and interpret estimated relationships with appropriate caution.</p></div></article>
           <article class="step"><span class="step-index">04</span><div><h3>Make it reproducible</h3><p>Share the analysis process and enough context for others to follow the work.</p></div></article>
         </div>
+
+        <article class="objectives">
+          <h3>Research Objectives and Expected Insights</h3>
+          <p>The primary objective of this study is to investigate the extent to which promotional activities, seasonal patterns, and store-specific characteristics explain variations in daily sales across Rossmann stores and to assess the effectiveness of these factors in predicting future sales.</p>
+
+          <h4>Specifically, the study aims to:</h4>
+          <ul>
+            <li>Examine the relationship between promotional activities and daily sales, including differences in promotional effectiveness across stores.</li>
+            <li>Analyze seasonal and calendar-related sales patterns, considering weekdays, months, public holidays, and school holidays.</li>
+            <li>Investigate the influence of store characteristics, including store type, product assortment, and competition distance, on daily sales performance.</li>
+            <li>Identify the most important factors associated with variations in daily sales and assess their relative explanatory contributions.</li>
+            <li>Develop and compare statistical and machine learning models to predict future daily sales.</li>
+            <li>Evaluate the predictive performance of these models using appropriate validation techniques and forecasting error metrics.</li>
+            <li>Derive practical recommendations for improving promotional strategies, inventory management, operational planning, and retail decision-making.</li>
+          </ul>
+
+          <p>The study is expected to provide insights into how promotional activities influence sales, how seasonal and calendar-related factors shape customer purchasing patterns, and how differences in store characteristics contribute to variations in retail performance. Furthermore, it aims to identify the most informative predictors of daily sales and determine which predictive modeling approach offers the greatest forecasting accuracy.</p>
+          <p>Ultimately, the research seeks to bridge the gap between understanding the factors associated with retail sales performance and using these insights to develop reliable forecasting models that support evidence-based business decisions.</p>
+        </article>
       </div>
     </section>
 
     <section class="section" id="notebook">
       <div class="wrap">
         <div class="notebook-panel">
-          <div><div class="eyebrow">Work in progress</div><h2>The analysis will be the source of truth.</h2><p>Once the Jupyter notebook is available in or alongside the repository, this page can summarize the data, methods, visualizations, model performance, and verified results.</p><div class="actions"><a class="button button-primary" href="https://github.com/michellewangmichelle/regressionproject">Open the project repository ↗</a></div></div>
+          <div>
+            <div class="eyebrow">Work in progress</div>
+            <h2>The analysis will be the source of truth.</h2>
+            <p>Once the Jupyter notebook is available in or alongside the repository, this page can summarize the data, methods, visualizations, model performance, and verified results.</p>
+            <div class="actions"><a class="button button-primary" href="https://github.com/michellewangmichelle/regressionproject">Open the project repository ↗</a></div>
+          </div>
           <div class="code-icon" aria-hidden="true">&lt;/&gt;</div>
         </div>
       </div>
