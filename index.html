@@ -76,6 +76,9 @@
     .model-variables h4:first-of-type { margin-top: 0; }
     .model-variables p { margin: 0; color: var(--muted); }
     .model-variables strong { color: var(--ink); }
+    .data-challenges { margin-top: 38px; }
+    .data-challenges h3 { margin: 0 0 8px; font: 500 1.55rem var(--serif); }
+    .data-challenges > p { margin: 0 0 18px; color: var(--muted); }
     .notebook-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 34px; border-radius: 14px; background: #e8ecdf; }
     .notebook-panel h2 { margin: 0 0 9px; font: 500 2rem var(--serif); letter-spacing: -.035em; }
     .notebook-panel p { max-width: 590px; margin: 0; color: #59665d; font-size: .9rem; }
@@ -210,6 +213,26 @@
           <p><strong>Store, Date, DayOfWeek, Open, Promo, StateHoliday, SchoolHoliday, StoreType, Assortment, CompetitionDistance, Promo2, and other store characteristics.</strong> These variables help explain changes in daily sales.</p>
           <h4>Special consideration: Customers</h4>
           <p>This variable is highly relevant to sales, but it is not available in the test dataset. It should not be used as a predictor when building a model intended to predict test-set sales.</p>
+        </div>
+
+        <div class="data-challenges">
+          <h3>Potential data challenges</h3>
+          <p>There are several challenges to consider before developing a predictive model.</p>
+          <div class="variable-table-wrap">
+            <table>
+              <thead><tr><th>Challenge</th><th>Explanation</th><th>Recommended approach</th></tr></thead>
+              <tbody>
+                <tr><td>Missing values</td><td>Some store characteristics are incomplete</td><td>Investigate missingness and apply appropriate imputation</td></tr>
+                <tr><td>Zero sales</td><td>Some stores are closed or have zero recorded sales</td><td>Examine Open and Sales carefully</td></tr>
+                <tr><td>Outliers</td><td>Some stores experience unusually high sales</td><td>Investigate extreme observations</td></tr>
+                <tr><td>Categorical variables</td><td>Many variables contain categories rather than numerical values</td><td>Use suitable encoding</td></tr>
+                <tr><td>Time dependence</td><td>Observations are not independent across dates</td><td>Use chronological validation</td></tr>
+                <tr><td>Store heterogeneity</td><td>Different stores have different sales patterns</td><td>Include store-level features</td></tr>
+                <tr><td>Seasonality</td><td>Sales vary with calendar events and seasons</td><td>Engineer temporal features</td></tr>
+                <tr><td>Data leakage</td><td>Some variables may reveal information unavailable at prediction time</td><td>Restrict features to information available when forecasting</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
