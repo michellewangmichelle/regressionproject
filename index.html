@@ -155,8 +155,10 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="eyebrow">Data dictionary</div><h2>Understanding the variables.</h2></div>
-          <p>Each variable identifies a store, captures time or operating conditions, or records the outcome being studied.</p>
+          <p>Variables capture daily operations, store characteristics, competition, promotions, and holidays.</p>
         </div>
+
+        <h3 style="margin:0 0 14px;font:500 1.55rem var(--serif)">Daily observations</h3>
         <div class="variable-table-wrap">
           <table>
             <thead><tr><th>Variable</th><th>Type</th><th>Description</th></tr></thead>
@@ -170,6 +172,25 @@
               <tr><td>Promo</td><td><span class="type">Binary</span></td><td>Whether a promotion was active (0 = no, 1 = yes).</td></tr>
               <tr><td>StateHoliday</td><td><span class="type">Categorical</span></td><td>Indicates a public holiday, Easter holiday, Christmas, or no holiday.</td></tr>
               <tr><td>SchoolHoliday</td><td><span class="type">Binary</span></td><td>Whether public school holidays affected the store (0 = no, 1 = yes).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:38px 0 14px;font:500 1.55rem var(--serif)">Store characteristics</h3>
+        <div class="variable-table-wrap">
+          <table>
+            <thead><tr><th>Variable</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>Store</td><td><span class="type">Integer</span></td><td>Unique store identifier.</td></tr>
+              <tr><td>StoreType</td><td><span class="type">Categorical</span></td><td>Store format: a, b, c, or d.</td></tr>
+              <tr><td>Assortment</td><td><span class="type">Categorical</span></td><td>Product assortment level: a, b, or c.</td></tr>
+              <tr><td>CompetitionDistance</td><td><span class="type">Numerical</span></td><td>Distance to the nearest competitor, in meters.</td></tr>
+              <tr><td>CompetitionOpenSinceMonth</td><td><span class="type">Integer</span></td><td>Month the nearest competitor opened.</td></tr>
+              <tr><td>CompetitionOpenSinceYear</td><td><span class="type">Integer</span></td><td>Year the nearest competitor opened.</td></tr>
+              <tr><td>Promo2</td><td><span class="type">Binary</span></td><td>Whether the store participates in a continuing promotion.</td></tr>
+              <tr><td>Promo2SinceWeek</td><td><span class="type">Integer</span></td><td>Calendar week when Promo2 began.</td></tr>
+              <tr><td>Promo2SinceYear</td><td><span class="type">Integer</span></td><td>Year when Promo2 began.</td></tr>
+              <tr><td>PromoInterval</td><td><span class="type">Categorical</span></td><td>Months when recurring promotions begin.</td></tr>
             </tbody>
           </table>
         </div>
