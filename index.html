@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="A research project exploring regression analysis. Project details and results will be added from the Jupyter notebook.">
+  <title>Regression Research — Project</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --ink: #17241f;
+      --muted: #64716a;
+      --line: #dce1d9;
+      --green: #245c49;
+      --lime: #d9e987;
+      --white: #fffefa;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-size: .9rem; font-weight: 700; letter-spacing: -.02em; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; background: var(--green); color: white; border-radius: 50% 50% 50% 8px; font-family: var(--serif); font-size: 1.1rem; }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a { text-decoration: none; color: var(--muted); font-size: .84rem; }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .nav-cta { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; padding: 92px 0 86px; }
+    .eyebrow { color: var(--green); font-size: .73rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 700px; margin: 17px 0 22px; font: 500 clamp(3.2rem, 7vw, 5.8rem)/.98 var(--serif); letter-spacing: -.065em; }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 19px; border-radius: 999px; text-decoration: none; font-size: .88rem; font-weight: 650; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: #194b3a; }
+    .button-secondary { border: 1px solid var(--line); background: transparent; }
+    .visual { position: relative; min-height: 365px; overflow: hidden; border-radius: 48% 48% 12px 12px; background: #e7ebdf; }
+    .visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .visual-caption { position: absolute; right: 18px; bottom: 17px; padding: 8px 12px; border: 1px solid rgba(23,36,31,.1); border-radius: 999px; background: rgba(255,254,250,.88); color: var(--muted); font-size: .7rem; }
+    .status { display: flex; gap: 10px; align-items: flex-start; margin-top: 30px; padding: 14px 16px; border-left: 2px solid #b0c369; background: rgba(217,233,135,.2); color: #536047; font-size: .81rem; }
+    .status strong { color: var(--ink); }
+    .section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 8px 0 0; font: 500 clamp(2.2rem, 4vw, 3.2rem)/1.08 var(--serif); letter-spacing: -.045em; }
+    .section-heading p { max-width: 390px; margin: 0; color: var(--muted); font-size: .92rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .card { min-height: 205px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    .card-num { color: #89958b; font: 1rem var(--serif); }
+    .card h3 { margin: 26px 0 8px; font: 500 1.35rem var(--serif); }
+    .card p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .method { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: start; }
+    .method-intro p { max-width: 340px; color: var(--muted); }
+    .steps { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 52px 1fr; gap: 17px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .step-index { color: var(--green); font: 1.15rem var(--serif); }
+    .step h3 { margin: 0 0 4px; font-size: .94rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .notebook-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 34px; border-radius: 14px; background: #e8ecdf; }
+    .notebook-panel h2 { margin: 0 0 9px; font: 500 2rem var(--serif); letter-spacing: -.035em; }
+    .notebook-panel p { max-width: 590px; margin: 0; color: #59665d; font-size: .9rem; }
+    .code-icon { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid #cbd4c4; border-radius: 50%; color: var(--green); font: 1.3rem var(--serif); }
+    .footer { display: flex; justify-content: space-between; gap: 20px; padding: 25px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .footer a { text-decoration: none; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 560px); }
+      .topbar { height: 66px; }
+      nav { gap: 15px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding: 65px 0; }
+      .visual { min-height: 290px; width: 100%; }
+      .section { padding: 58px 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 15px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 170px; }
+      .method { grid-template-columns: 1fr; gap: 28px; }
+      .notebook-panel { grid-template-columns: 1fr; padding: 25px; }
+      .code-icon { display: none; }
+      .footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Regression Research home"><span class="brand-mark" aria-hidden="true">r</span><span>Regression Research</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#project">Project</a>
+      <a href="#approach">Approach</a>
+      <a href="#notebook">Notebook</a>
+      <a class="nav-cta" href="https://github.com/michellewangmichelle/regressionproject">View on GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="wrap hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">An independent research project</div>
+        <h1 id="page-title">Finding the signal in the data.</h1>
+        <p class="hero-copy">A home for a regression research project—from the question and data to the model, results, and what they might mean.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#project">Explore the project <span aria-hidden="true">&nbsp;↓</span></a>
+          <a class="button button-secondary" href="https://github.com/michellewangmichelle/regressionproject">Browse the code ↗</a>
+        </div>
+        <div class="status"><span aria-hidden="true">✳</span><span><strong>Project setup in progress.</strong> The Jupyter notebook hasn’t been added to this repository yet, so findings and dataset details are intentionally not shown.</span></div>
+      </div>
+      <div class="visual" role="img" aria-label="Illustration of a fitted regression line among data points">
+        <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M50 350H475M75 370V45" stroke="#aab7a8" stroke-width="1.5"/>
+          <path d="M76 320C160 290 225 256 298 208C360 167 414 130 470 82" stroke="#245c49" stroke-width="3" stroke-linecap="round"/>
+          <path d="M75 322L468 83" stroke="#245c49" stroke-opacity=".12" stroke-width="30" stroke-linecap="round"/>
+          <g fill="#d99b69" stroke="#fffefa" stroke-width="3">
+            <circle cx="111" cy="308" r="8"/><circle cx="144" cy="282" r="8"/><circle cx="176" cy="297" r="8"/><circle cx="205" cy="255" r="8"/><circle cx="237" cy="271" r="8"/><circle cx="266" cy="225" r="8"/><circle cx="300" cy="235" r="8"/><circle cx="329" cy="189" r="8"/><circle cx="359" cy="200" r="8"/><circle cx="393" cy="151" r="8"/><circle cx="423" cy="160" r="8"/><circle cx="448" cy="112" r="8"/>
+          </g>
+          <path d="M78 355H468M78 355V54" stroke="#aab7a8" stroke-opacity=".45" stroke-dasharray="3 7"/>
+          <text x="385" y="390" fill="#718076" font-family="sans-serif" font-size="12">explanatory variable</text>
+          <text x="24" y="115" fill="#718076" font-family="sans-serif" font-size="12" transform="rotate(-90 24 115)">response</text>
+        </svg>
+        <span class="visual-caption">A model is a starting point, not the whole story.</span>
+      </div>
+    </section>
+
+    <section class="section" id="project">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">The project</div><h2>A question, tested carefully.</h2></div>
+          <p>This site will document the research transparently as the analysis develops. Project-specific details will be filled in from the notebook.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-num">01 / Question</span><h3>What are we asking?</h3><p>The research question and motivation will go here once the notebook is available.</p></article>
+          <article class="card"><span class="card-num">02 / Evidence</span><h3>What does the data say?</h3><p>Dataset, variables, and preparation notes will be documented here—without skipping the caveats.</p></article>
+          <article class="card"><span class="card-num">03 / Takeaway</span><h3>What can we conclude?</h3><p>Results and interpretation belong here after the model has been run and checked.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="wrap method">
+        <div class="method-intro"><div class="eyebrow">Approach</div><h2 style="margin:8px 0 0;font:500 clamp(2.2rem,4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.045em">A clear path from data to insight.</h2><p>The exact techniques should follow the research question and the data—not the other way around.</p></div>
+        <div class="steps">
+          <article class="step"><span class="step-index">01</span><div><h3>Understand the data</h3><p>Inspect sources, variables, missingness, and limitations before fitting a model.</p></div></article>
+          <article class="step"><span class="step-index">02</span><div><h3>Specify the model</h3><p>Explain the regression choice, assumptions, and why the specification fits the question.</p></div></article>
+          <article class="step"><span class="step-index">03</span><div><h3>Check and interpret</h3><p>Evaluate model diagnostics and uncertainty, then describe what the estimates do—and do not—show.</p></div></article>
+          <article class="step"><span class="step-index">04</span><div><h3>Make it reproducible</h3><p>Share the notebook, code, and enough context for others to follow the analysis.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notebook">
+      <div class="wrap">
+        <div class="notebook-panel">
+          <div><div class="eyebrow">Work in progress</div><h2>The notebook will be the source of truth.</h2><p>Once the Jupyter notebook is added, this page can summarize its data, methods, visualizations, and results. For now, visit the repository to add or share the analysis files.</p><div class="actions"><a class="button button-primary" href="https://github.com/michellewangmichelle/regressionproject">Open the project repository ↗</a></div></div>
+          <div class="code-icon" aria-hidden="true">&lt;/&gt;</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><span>Regression Research · A project by Michelle Wang</span><a href="https://github.com/michellewangmichelle/regressionproject">Source code on GitHub ↗</a></footer>
+</body>
+</html>
